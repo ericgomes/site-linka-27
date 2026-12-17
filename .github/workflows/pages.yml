@@ -22,11 +22,11 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Build (prévia, sem versão de revisão)
+      # Produção: servido na raiz de linka.agenciademarketingdigital.com.br (domínio próprio do Pages).
+      # Sem a versão de revisão; indexável e com GTM.
+      - name: Build (produção)
         run: node build.mjs
         env:
-          BASE_PATH: /${{ github.event.repository.name }}
-          PREVIEW: '1'
           NO_REVIEW: '1'
       - uses: actions/upload-pages-artifact@v3
         with:
