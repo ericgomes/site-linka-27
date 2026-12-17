@@ -35,6 +35,20 @@
     if (waMenu && !waMenu.hidden) { setWa(false); waBtn.focus(); }
   });
 
+  /* ---------- Menu: quebra "O que / fazemos" só quando o cabeçalho não comporta uma linha ---------- */
+  const headerInner = $('.header-inner');
+  const fitNav = () => {
+    if (!headerInner || !nav) return;
+    root.classList.remove('nav-tight');
+    if (getComputedStyle($('.menu-toggle')).display !== 'none') return; // menu móvel: não se aplica
+    const gap = parseFloat(getComputedStyle(headerInner).columnGap) || 0;
+    const need = [...headerInner.children].reduce((sum, el) => sum + el.scrollWidth, 0) + gap * (headerInner.children.length - 1);
+    if (need > headerInner.clientWidth - parseFloat(getComputedStyle(headerInner).paddingLeft) - parseFloat(getComputedStyle(headerInner).paddingRight)) root.classList.add('nav-tight');
+  };
+  fitNav();
+  window.addEventListener('resize', fitNav);
+  document.fonts?.ready.then(fitNav);
+
   /* ---------- Seletor de idioma preserva a seção atual ---------- */
   $$('[data-lang-link]').forEach((a) => {
     a.addEventListener('click', () => {
@@ -111,15 +125,7 @@
   };
   waBtn?.addEventListener('click', () => setWa(waMenu.hidden));
   document.addEventListener('click', (e) => { if (waWrap && !waWrap.contains(e.target)) setWa(false); });
-  // Esconde o botão quando a seção de contato (que já tem os mesmos canais) está na tela.
-  const contact = $('#contato');
-  if (waWrap && contact && 'IntersectionObserver' in window) {
-    new IntersectionObserver(([en]) => {
-      waWrap.classList.toggle('is-hidden', en.isIntersecting);
-      root.classList.toggle('wa-off', en.isIntersecting);
-      if (en.isIntersecting) setWa(false);
-    }, { threshold: 0.15 }).observe(contact);
-  }
+  // O botão flutuante fica visível também no Contato: é o canal de WhatsApp da seção.
 
   /* ---------- Ampliar selos e certificados ---------- */
   const lb = $('#lightbox');
@@ -242,6 +248,30 @@
     }), { rootMargin: '0px 0px -8% 0px' });
     items.forEach((el) => { if (!el.classList.contains('is-in')) io.observe(el); });
   }
+
+  /* ---------- Carrossel de artigos ---------- */
+  $$('[data-car]').forEach((track) => {
+    const prev = $(`[data-car-prev][aria-controls="${track.id}"]`);
+    const next = $(`[data-car-next][aria-controls="${track.id}"]`);
+    const step = () => { const li = track.firstElementChild; return li ? li.getBoundingClientRect().width + parseFloat(getComputedStyle(track).columnGap || 0) : track.clientWidth; };
+    const sync = () => {
+      const max = track.scrollWidth - track.clientWidth - 2;
+      if (prev) prev.disabled = track.scrollLeft <= 2;
+      if (next) next.disabled = track.scrollLeft >= max;
+      const nav = prev?.parentElement;
+      if (nav) nav.classList.toggle('car-static', max <= 0);
+    };
+    prev?.addEventListener('click', () => track.scrollBy({ left: -step(), behavior: 'smooth' }));
+    next?.addEventListener('click', () => track.scrollBy({ left: step(), behavior: 'smooth' }));
+    track.addEventListener('keydown', (e) => {
+      if (e.target !== track) return;
+      if (e.key === 'ArrowRight') { e.preventDefault(); track.scrollBy({ left: step(), behavior: 'smooth' }); }
+      if (e.key === 'ArrowLeft') { e.preventDefault(); track.scrollBy({ left: -step(), behavior: 'smooth' }); }
+    });
+    track.addEventListener('scroll', () => requestAnimationFrame(sync), { passive: true });
+    window.addEventListener('resize', sync);
+    sync();
+  });
 
   /* ---------- Demonstração de modelos de atribuição ---------- */
   $$('[data-attr]').forEach((fig) => {

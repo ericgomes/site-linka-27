@@ -168,7 +168,8 @@ main:focus { outline: none; }
 @media (min-width: 900px) { .hero { padding: 88px 0 72px; } }
 .hero-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 40px; align-items: center; }
 .hero-grid > * { min-width: 0; }
-@media (min-width: 980px) { .hero-grid { grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: 56px; } }
+@media (min-width: 1180px) { .hero-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px; } }
+@media (min-width: 1000px) and (max-width: 1179px) { .hero-grid .beam { max-width: 720px; } }
 .hero h1 { max-width: none; }
 .h1-line { display: block; }
 .hero .lead { font-size: clamp(1.1rem, 1.6vw, 1.25rem); max-width: 60ch; color: var(--text); }
@@ -713,3 +714,97 @@ main:focus { outline: none; }
 .person .person-body > p:not(.person-role) { margin: 14px 0 4px; }
 .person .person-links { margin: 8px 0 12px; }
 @media (max-width: 559px) { .person, .person:is(*) { grid-template-columns: 72px minmax(0, 1fr); } .person .person-photo { width: 72px; height: 72px; } }
+
+/* Jornada: títulos de coluna e legenda do núcleo fora do fluxo, para o núcleo e a conversão
+   ficarem centralizados exatamente na altura dos canais; rótulos sem quebra quando houver espaço */
+.beam-stage { padding-top: 28px; padding-bottom: 34px; column-gap: 26px; grid-template-columns: minmax(max-content, 1.35fr) 68px minmax(0, 1fr); }
+.beam-col-h { position: absolute; top: -28px; left: 0; margin: 0; white-space: nowrap; }
+.beam-mid { position: relative; }
+.beam-hub-label { position: absolute; top: calc(100% + 8px); left: 50%; transform: translateX(-50%); width: max-content; max-width: 150px; text-align: center; text-wrap: balance; }
+.beam-node span { white-space: nowrap; }
+.beam-node-out span { white-space: normal; text-wrap: balance; }
+.beam-foot { margin-top: 4px; }
+@media (max-width: 559px) {
+  .beam-stage { grid-template-columns: minmax(0, 1.3fr) 52px minmax(0, 1fr); column-gap: 16px; }
+  .beam-node span { white-space: normal; text-wrap: balance; }
+  .beam-col-h { font-size: .62rem; letter-spacing: .06em; }
+}
+@media (min-width: 1180px) { h1 { font-size: clamp(2.1rem, 3.3vw, 2.65rem); } }
+
+/* Menu: itens numa linha só; "O que / fazemos" em duas linhas apenas quando o cabeçalho não comporta (JS liga .nav-tight) */
+@media (min-width: 1000px) { .nav-br { display: none; } .nav-tight .nav-br { display: inline; } }
+
+/* Títulos de seção usam toda a largura disponível; só o texto de apoio fica com largura de leitura */
+.section-head { max-width: none; }
+.section-head > .lead, .section-head > p:not(.eyebrow) { max-width: 760px; }
+.section-head h2 { text-wrap: balance; }
+
+/* Textos de apoio: quebram só quando a largura acaba */
+.section-head > .lead, .section-head > p:not(.eyebrow) { max-width: none; }
+.hero .lead, .hero-support { max-width: none; }
+.hero-support a { color: inherit; font-weight: 600; text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--brand) 45%, transparent); text-underline-offset: 3px; }
+.hero-support a:hover { color: var(--accent); }
+
+/* Lab: sem selo, o topo do card só leva o selo de acesso aberto/demo ou "Usa IA" quando existir */
+.tool-top:empty { display: none; }
+
+/* Linha do tempo: etapas centralizadas sob cada número (desktop) */
+@media (min-width: 1040px) {
+  .timeline li { text-align: center; padding-left: 8px; padding-right: 8px; }
+  .timeline .tl-dot { left: 50%; transform: translateX(-50%); }
+  .timeline::before { left: 10%; right: 10%; }
+}
+.tool-top:not(:has(*)) { display: none; }
+@media (min-width: 1040px) { .timeline::before { left: calc((100% - 112px) / 10); right: calc((100% - 112px) / 10); } }
+.beam-hub-label { max-width: 104px; }
+
+/* Atribuição: modelos numa linha quando couber; origens com ícone, sem numeração */
+.attr-models { flex-wrap: wrap; gap: 6px; }
+.attr-model { padding: 6px 11px; font-size: .78rem; white-space: nowrap; }
+.attr-step svg { width: 14px; height: 14px; }
+.attr-touch-label { white-space: nowrap; }
+@media (max-width: 559px) { .attr-touch-label { white-space: normal; } }
+
+/* Etapas: texto justificado (última linha centralizada, hifenização para evitar buracos) */
+@media (min-width: 1040px) {
+  .timeline p { text-align: center; line-height: 1.45; text-wrap: pretty; }
+}
+
+/* Insights em carrossel (rolagem com encaixe; setas e teclado) */
+.car-controls { display: flex; align-items: center; gap: 8px; }
+.car-controls .link-arrow { margin-right: 8px; }
+.car-btn { width: 42px; height: 42px; border-radius: 50%; }
+.car-btn:disabled { opacity: .35; cursor: default; border-color: var(--border); color: var(--muted); }
+.articles.car-track {
+  display: grid; grid-auto-flow: column; grid-template-columns: none; gap: 20px;
+  grid-auto-columns: calc((100% - 2 * 20px) / 3);
+  overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; overscroll-behavior-x: contain;
+  padding: 4px 2px 14px; margin: -4px -2px 0; scrollbar-width: thin; scrollbar-color: color-mix(in srgb, var(--brand) 35%, transparent) transparent;
+}
+.car-track > li { scroll-snap-align: start; }
+.car-track:focus-visible { outline: 3px solid var(--focus); outline-offset: 4px; border-radius: 20px; }
+@media (max-width: 899px) { .articles.car-track { grid-auto-columns: calc((100% - 20px) / 2); } }
+@media (max-width: 599px) { .articles.car-track { grid-auto-columns: 84%; gap: 14px; } .car-controls .link-arrow { margin-right: auto; } }
+@media (prefers-reduced-motion: reduce) { .articles.car-track { scroll-behavior: auto; } }
+.car-static .car-btn { display: none; }
+
+/* Credenciais: um box para o Google (Premier + certificações Ads) e um para o LinkedIn */
+@media (min-width: 900px) { .creds { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); align-items: stretch; } }
+.cred-sub { margin-top: 22px; padding-top: 20px; border-top: 1px solid var(--border); }
+.cred-sub h4 { font-size: 1.05rem; margin-bottom: 4px; }
+.cred-sub > p { color: var(--muted); }
+.cred-sub .badges { margin-bottom: 0; }
+
+/* Contato sem cards: título + chamada à esquerda, FAQ à direita (duas colunas de perguntas no desktop largo) */
+.contact-cta { margin: 24px 0 0; }
+@media (min-width: 960px) { .contact-grid { grid-template-columns: minmax(0, .75fr) minmax(0, 1.6fr); gap: 56px; } }
+@media (min-width: 1100px) { .faq-list { display: grid; grid-template-columns: 1fr 1fr; column-gap: 32px; } .faq-list .faq-item:nth-child(2) { border-top: 1px solid var(--border); } }
+.section-contact .faq-list .faq-item:nth-child(2) { border-top-color: rgba(255, 255, 255, .14); }
+@media (min-width: 960px) {
+  .contact-grid { row-gap: 0; align-items: start; }
+  .contact-grid > div:first-child { display: contents; }
+  .contact-grid .eyebrow, .contact-grid #contato-title { grid-column: 1 / -1; }
+  .contact-grid #contato-title { margin-bottom: 28px; }
+  .contact-grid .lead, .contact-grid .fine, .contact-grid .contact-cta { grid-column: 1; }
+  .contact-grid .faq { grid-column: 2; grid-row: 3 / span 4; }
+}

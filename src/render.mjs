@@ -76,7 +76,7 @@ ${review ? `<div class="rv-banner" role="note">Versão de revisão: inclui notas
     '<path d="M10.5 18a7.5 7.5 0 1 1 5.3-2.2L21 21"/><path d="M10.5 7v7M7 10.5h7" opacity=".55"/>',
     '<path d="M4 19c8 0 14-5 15-14-9 1-14 7-14 15"/><path d="M4 19l7-7"/>',
     '<path d="M4 10v4h3l6 4V6L7 10H4z"/><path d="M17 9a4 4 0 0 1 0 6"/>',
-    '<path d="M20 12a8 8 0 1 1-2.3-5.7"/><path d="M20 4v4h-4"/>',
+    '<path d="M4 12h14"/><path d="M13 6l6 6-6 6"/>',
     '<path d="M5 12.5l4.5 4.5L19 7.5"/>',
   ];
   const ico = (i) => `<svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${TOUCH_ICONS[i]}</g></svg>`;
@@ -112,7 +112,7 @@ ${review ? `<div class="rv-banner" role="note">Versão de revisão: inclui notas
       <p class="hero-badge"><span class="pulse" aria-hidden="true"></span>${esc(t(H.eyebrow))}</p>
       <h1 id="hero-title">${t(H.title).split(/(?<=\.)\s+/).map((f, i) => `<span class="h1-line${i === 1 ? ' h1-grad' : ''}">${esc(f)}</span>`).join(' ')}</h1>
       <p class="lead">${esc(t(H.lead))}</p>
-      <p class="hero-support">${esc(t(H.support))}</p>
+      <p class="hero-support">${['eric', 'marcelo'].reduce((txt, k) => txt.replace(esc(PEOPLE[k].name), `<a href="#${k}">${esc(PEOPLE[k].name)}</a>`), esc(t(H.support)))}</p>
       <div class="cta-row">
         <a class="btn btn-primary" href="#contato">${esc(t(H.ctaPrimary))} ${ICON.arrow}</a>
         <a class="btn btn-ghost" href="${hasCases || review ? '#cases' : '#servicos'}">${esc(t(hasCases || review ? H.ctaSecondary : H.ctaSecondaryNoCases))}</a>
@@ -148,7 +148,8 @@ ${review ? `<div class="rv-banner" role="note">Versão de revisão: inclui notas
   };
   // Demonstração interativa de modelos de atribuição (percentuais = definição do modelo)
   const A = S.attr;
-  const attrTouches = [touch[0], touch[2], touch[3]];
+  const attrTouches = t(A.sources);
+  const ATTR_ICONS = [ico(0), ICON.ai, ico(2), ico(3)]; // origens de tráfego (sem numeração: não é sequência fixa)
   const defModel = A.models.find((m) => m.id === A.defaultModel) || A.models[0];
   const attrDemo = `
         <figure class="attr" data-attr aria-labelledby="attr-title">
@@ -161,7 +162,7 @@ ${review ? `<div class="rv-banner" role="note">Versão de revisão: inclui notas
           </div>
           <ol class="attr-path">
             ${attrTouches.map((label, i) => `<li class="attr-touch">
-              <span class="attr-touch-label"><span class="attr-step" aria-hidden="true">${i + 1}</span>${esc(label)}</span>
+              <span class="attr-touch-label"><span class="attr-step" aria-hidden="true">${ATTR_ICONS[i]}</span>${esc(label)}</span>
               <span class="attr-bar" aria-hidden="true"><span style="width:${defModel.credit[i]}%"></span></span>
               <span class="attr-val" data-attr-val>${defModel.credit[i]}%</span>
             </li>`).join('')}
@@ -276,7 +277,7 @@ ${review ? `<div class="rv-banner" role="note">Versão de revisão: inclui notas
       <li class="tool glow-card${x.featured ? ' tool-featured' : ''}${x.public === false ? ' rv-item' : ''}">
         <span class="tool-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${LAB_ICONS[x.id] || ''}</g></svg></span>
         <div class="tool-top">
-          <span class="tag tag-${st}">${esc(t(LB.status[st]))}</span>
+          ${st !== 'onRequest' ? `<span class="tag tag-${st}">${esc(t(LB.status[st]))}</span>` : ''}
           ${x.ai ? `<span class="tag tag-ai">${ICON.ai} ${esc(t(LB.usesAi))}</span>` : ''}
         </div>
         <h4>${esc(t(x.name))}</h4>
@@ -380,7 +381,7 @@ ${review ? `<div class="rv-banner" role="note">Versão de revisão: inclui notas
       <p class="lead">${esc(t(CR.lead))}</p>
     </header>
     <div class="creds">
-      <article class="cred cred-wide glow-card">
+      <article class="cred cred-google glow-card">
         <h3>${esc(t(CR.premier.title))}</h3>
         <p>${esc(t(CR.premier.text))}</p>
         <ul class="badges">${years.map((y) => `<li><img src="${BP}/assets/img/badges/premier-${y}.jpg" alt="Google Premier Partner ${y}" width="96" height="96" loading="lazy"><span>${y}</span></li>`).join('')}</ul>
@@ -388,11 +389,11 @@ ${review ? `<div class="rv-banner" role="note">Versão de revisão: inclui notas
           ${extLink('https://www.google.com/partners/agency?id=8434993335', `${esc(t(CR.premier.verify))} ${ICON.ext}`, 'link-arrow')}
           ${extLink('https://partnersdirectory.withgoogle.com/intl/pt-BR/?certs=search&certs=display&certs=video&certs=shopping&certs=apps&regions=BR&premier=true', `${esc(t(CR.premier.directory))} ${ICON.ext}`, 'link-arrow')}
         </p>
-      </article>
-      <article class="cred glow-card">
-        <h3>${esc(t(CR.ads.title))}</h3>
+        <div class="cred-sub">
+        <h4>${esc(t(CR.ads.title))}</h4>
         <p>${esc(t(CR.ads.text))}</p>
         <ul class="badges badges-sm">${adsBadges.map(([k, n]) => `<li><button type="button" class="zoom" data-full="${BP}/assets/img/badges/ads-${k}-lg.jpg" data-caption="${esc(n)}" aria-label="${esc(t(T.ui.enlarge))}: ${esc(n)}"><img src="${BP}/assets/img/badges/ads-${k}.jpg" alt="${esc(n)} — Certified" width="72" height="72" loading="lazy"></button></li>`).join('')}</ul>
+        </div>
       </article>
       <article class="cred glow-card">
         <h3>${esc(t(CR.linkedin.title))}</h3>
@@ -418,9 +419,13 @@ ${review ? `<div class="rv-banner" role="note">Versão de revisão: inclui notas
         <p class="eyebrow">${esc(t(T.insights.eyebrow))}</p>
         <h2 id="insights-title">${esc(t(T.insights.title))}</h2>
       </div>
-      <a class="link-arrow" href="${legacy('/blog')}">${esc(t(T.ui.allArticles))} ${ICON.arrow}</a>
+      <div class="car-controls">
+        <a class="link-arrow" href="${legacy('/blog')}">${esc(t(T.ui.allArticles))} ${ICON.arrow}</a>
+        <button type="button" class="icon-btn car-btn" data-car-prev aria-controls="articles-track" aria-label="${esc(t(T.ui.prev))}"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M15 6l-6 6 6 6"/></svg></button>
+        <button type="button" class="icon-btn car-btn" data-car-next aria-controls="articles-track" aria-label="${esc(t(T.ui.next))}"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M9 6l6 6-6 6"/></svg></button>
+      </div>
     </header>
-    <ul class="articles">
+    <ul class="articles car-track" id="articles-track" data-car tabindex="0" role="region" aria-label="${esc(t(T.ui.carousel))}">
       ${ARTICLES.map((a) => `<li class="article glow-card">
         ${a.image ? `<img class="article-thumb" src="${BP}${a.image}" alt="" width="800" height="500" loading="lazy">` : `<div class="article-thumb article-thumb-fallback" aria-hidden="true"><img src="${BP}/assets/img/logo-linka.svg" alt="" width="72" height="72"></div>`}
         <div class="article-body">
@@ -459,10 +464,7 @@ ${review ? `<div class="rv-banner" role="note">Versão de revisão: inclui notas
       <h2 id="contato-title">${esc(t(CT.title))}</h2>
       <p class="lead">${esc(t(CT.lead))}</p>
       ${t(CT.langNote) ? `<p class="fine">${esc(t(CT.langNote))}</p>` : ''}
-      <div class="contact-cards">
-        ${contactCard('eric', P.eric.role)}
-        ${contactCard('marcelo', P.marcelo.role)}
-      </div>
+      <p class="contact-cta"><a class="btn btn-ghost" href="#socios">${ICON.cal} ${esc(t(CT.scheduleCta))}</a></p>
     </div>
     <div class="faq">
       <h3>${esc(t(CT.faqTitle))}</h3>
@@ -516,7 +518,7 @@ ${review ? `<div class="rv-banner" role="note">Versão de revisão: inclui notas
 <footer class="site-footer">
   <div class="wrap footer-inner">
     <p class="footer-logo"><img class="logo-mark" src="${BP}/assets/img/logo-linka.svg" alt="Linka" width="36" height="36"></p>
-    <p>© ${new Date().getFullYear()} Linka · Eric Gomes &amp; Marcelo Caricati</p>
+    <p>© ${Math.max(new Date().getFullYear(), 2027)} Linka · Eric Gomes &amp; Marcelo Caricati</p>
     ${aiMenu}
     <ul class="footer-links">
       ${['eric', 'marcelo'].map((k) => `<li>${extLink(PEOPLE[k].linkedin, `LinkedIn ${esc(PEOPLE[k].name.split(' ')[0])}`, '')}</li>`).join('')}

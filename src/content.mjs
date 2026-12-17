@@ -68,6 +68,9 @@ export const T = {
     ptOnly: { pt: '', en: 'In Portuguese', es: 'En portugués' },
     readMore: { pt: 'Ler artigo', en: 'Read article', es: 'Leer artículo' },
     allArticles: { pt: 'Ver todos os artigos', en: 'See all articles', es: 'Ver todos los artículos' },
+    prev: { pt: 'Artigos anteriores', en: 'Previous articles', es: 'Artículos anteriores' },
+    next: { pt: 'Próximos artigos', en: 'Next articles', es: 'Artículos siguientes' },
+    carousel: { pt: 'Artigos', en: 'Articles', es: 'Artículos' },
     backToTop: { pt: 'Voltar ao topo', en: 'Back to top', es: 'Volver arriba' },
     privacy: { pt: 'Privacidade', en: 'Privacy', es: 'Privacidad' },
     close: { pt: 'Fechar', en: 'Close', es: 'Cerrar' },
@@ -97,12 +100,12 @@ export const T = {
       es: 'Experiencia para decidir. Tecnología para ir más allá.',
     },
     lead: {
-      pt: 'Conectamos experiência humana, tecnologia com IA e mensuração ao longo da jornada do cliente para orientar onde investir em busca orgânica e mídia paga.',
-      en: 'We connect human experience, AI-powered technology and measurement across the customer journey to guide where to invest in organic search and paid media.',
-      es: 'Conectamos experiencia humana, tecnología con IA y medición a lo largo del recorrido del cliente para orientar dónde invertir en búsqueda orgánica y medios pagados.',
+      pt: 'Conectamos experiência humana, tecnologia com IA, dados e mensuração ao longo da jornada do cliente para orientar onde investir em busca orgânica e mídias pagas para maximizar ROAS/ROI.',
+      en: 'We connect human experience, AI-powered technology, data and measurement across the customer journey to guide where to invest in organic search and paid media to maximise ROAS/ROI.',
+      es: 'Conectamos experiencia humana, tecnología con IA, datos y medición a lo largo del recorrido del cliente para orientar dónde invertir en búsqueda orgánica y medios pagados para maximizar ROAS/ROI.',
     },
     support: {
-      pt: 'Os sócios Eric Gomes e Marcelo Caricati participam diretamente da estratégia e do acompanhamento de cada conta, de pequenas operações a empresas grandes.',
+      pt: 'Os sócios Eric Gomes e Marcelo Caricati participam diretamente da estratégia e do acompanhamento de cada conta, de pequenas operações a grandes empresas.',
       en: 'Partners Eric Gomes and Marcelo Caricati are directly involved in the strategy and follow-up of every account, from small operations to large companies.',
       es: 'Los socios Eric Gomes y Marcelo Caricati participan directamente en la estrategia y el seguimiento de cada cuenta, desde pequeñas operaciones hasta grandes empresas.',
     },
@@ -115,9 +118,9 @@ export const T = {
       es: 'El recorrido que medimos',
     },
     diagramDesc: {
-      pt: 'Diagrama ilustrativo: busca e respostas com IA, tráfego orgânico, mídia paga e retorno direto participam da descoberta, da consideração e da conversão. A mensuração considera esses contatos, não apenas o último clique.',
-      en: 'Illustrative diagram: search and AI answers, organic traffic, paid media and direct return take part in discovery, consideration and conversion. Measurement considers these touchpoints, not only the last click.',
-      es: 'Diagrama ilustrativo: búsqueda y respuestas con IA, tráfico orgánico, medios pagados y retorno directo participan en el descubrimiento, la consideración y la conversión. La medición considera esos contactos, no solo el último clic.',
+      pt: 'Diagrama ilustrativo: busca e respostas com IA, tráfego orgânico, mídias pagas e tráfego direto participam da descoberta, da consideração e da conversão. A mensuração considera esses contatos, não apenas o último clique.',
+      en: 'Illustrative diagram: search and AI answers, organic traffic, paid media and direct traffic take part in discovery, consideration and conversion. Measurement considers these touchpoints, not only the last click.',
+      es: 'Diagrama ilustrativo: búsqueda y respuestas con IA, tráfico orgánico, medios pagados y tráfico directo participan en el descubrimiento, la consideración y la conversión. La medición considera esos contactos, no solo el último clic.',
     },
     stages: {
       pt: ['Descoberta', 'Consideração', 'Conversão'],
@@ -125,9 +128,9 @@ export const T = {
       es: ['Descubrimiento', 'Consideración', 'Conversión'],
     },
     touch: {
-      pt: ['Busca e respostas com IA', 'Tráfego orgânico', 'Mídia paga', 'Retorno direto', 'Conversão on-line e off-line'],
-      en: ['Search and AI answers', 'Organic traffic', 'Paid media', 'Direct return', 'Online and offline conversion'],
-      es: ['Búsqueda y respuestas con IA', 'Tráfico orgánico', 'Medios pagados', 'Retorno directo', 'Conversión online y offline'],
+      pt: ['Busca e respostas com IA', 'Tráfego orgânico', 'Mídias pagas', 'Tráfego direto', 'Conversão online e offline'],
+      en: ['Search and AI answers', 'Organic traffic', 'Paid media', 'Direct traffic', 'Online and offline conversion'],
+      es: ['Búsqueda y respuestas con IA', 'Tráfico orgánico', 'Medios pagados', 'Tráfico directo', 'Conversión online y offline'],
     },
     hub: { pt: 'Mensuração e atribuição', en: 'Measurement & attribution', es: 'Medición y atribución' },
     lastClick: {
@@ -170,11 +173,16 @@ export const T = {
       title: { pt: 'Quem recebe o crédito da conversão?', en: 'Who gets credit for the conversion?', es: '¿Quién recibe el crédito de la conversión?' },
       caption: { pt: 'Exemplo ilustrativo: como cada modelo de atribuição distribui o crédito entre os contatos de uma jornada.', en: 'Illustrative example: how each attribution model splits credit across the touchpoints of one journey.', es: 'Ejemplo ilustrativo: cómo cada modelo de atribución reparte el crédito entre los contactos de un recorrido.' },
       modelsLabel: { pt: 'Modelo de atribuição', en: 'Attribution model', es: 'Modelo de atribución' },
+      sources: {
+        pt: ['Busca orgânica', 'Respostas com IA', 'Mídias pagas', 'Tráfego direto'],
+        en: ['Organic search', 'AI answers', 'Paid media', 'Direct traffic'],
+        es: ['Búsqueda orgánica', 'Respuestas con IA', 'Medios pagados', 'Tráfico directo'],
+      },
       models: [
-        { id: 'last', name: { pt: 'Último clique', en: 'Last click', es: 'Último clic' }, credit: [0, 0, 100] },
-        { id: 'linear', name: { pt: 'Linear', en: 'Linear', es: 'Lineal' }, credit: [33, 34, 33] },
-        { id: 'position', name: { pt: 'Por posição', en: 'Position-based', es: 'Por posición' }, credit: [40, 20, 40] },
-        { id: 'decay', name: { pt: 'Decaimento no tempo', en: 'Time decay', es: 'Decaimiento temporal' }, credit: [20, 30, 50] },
+        { id: 'last', name: { pt: 'Último clique', en: 'Last click', es: 'Último clic' }, credit: [0, 0, 0, 100] },
+        { id: 'linear', name: { pt: 'Linear', en: 'Linear', es: 'Lineal' }, credit: [25, 25, 25, 25] },
+        { id: 'position', name: { pt: 'Por posição', en: 'Position-based', es: 'Por posición' }, credit: [40, 10, 10, 40] },
+        { id: 'decay', name: { pt: 'Decaimento no tempo', en: 'Time decay', es: 'Decaimiento temporal' }, credit: [10, 20, 30, 40] },
       ],
       defaultModel: 'position',
     },
@@ -236,9 +244,9 @@ export const T = {
         },
         channels: [
           { name: 'Google Ads' }, { name: 'Meta Ads' }, { name: 'Microsoft Ads' }, { name: 'LinkedIn Ads' },
-          { name: 'TikTok Ads', review: true }, { name: 'ChatGPT Ads', review: true },
+          { name: 'TikTok Ads', review: true }, { name: 'ChatGPT Ads' },
         ],
-        channelsNote: 'TikTok Ads e ChatGPT Ads foram informados por Eric, mas o briefing pede confirmação da oferta antes de publicar (plataformas recentes). Ocultos na versão pública.',
+        channelsNote: 'TikTok Ads foi informado por Eric, mas o briefing pede confirmação da oferta antes de publicar. Oculto na versão pública. ChatGPT Ads publicado a pedido de Eric.',
         ai: {
           pt: 'Ferramentas próprias para controle de orçamento no Google Ads e geração de planos de mídia, que agilizam a distribuição do investimento entre campanhas e canais.',
           en: 'Our own tools for Google Ads budget control and media plan generation speed up how investment is distributed across campaigns and channels.',
@@ -258,7 +266,7 @@ export const T = {
             'Google Analytics 4 e Google Tag Manager',
             'Tracking de eventos e conversões',
             'Integração com contas de anúncios e, quando necessário, com o CRM',
-            'Importação e mensuração de conversões off-line',
+            'Importação e mensuração de conversões offline',
             'Análise da jornada, caminhos de conversão e contribuição dos canais',
             'Modelos e janelas de atribuição, além do último clique',
             'Avaliação do retorno do investimento considerando a atribuição',
@@ -356,7 +364,7 @@ export const T = {
     showLess: { pt: 'Ver menos', en: 'See less', es: 'Ver menos' },
     status: {
       open: { pt: 'Acesso aberto', en: 'Open access', es: 'Acceso abierto' },
-      demo: { pt: 'Demonstração on-line', en: 'Online demo', es: 'Demostración online' },
+      demo: { pt: 'Demonstração online', en: 'Online demo', es: 'Demostración online' },
       onRequest: { pt: 'Demonstração sob agendamento', en: 'Demo on request', es: 'Demostración con cita' },
     },
     usesAi: { pt: 'Usa IA', en: 'Uses AI', es: 'Usa IA' },
@@ -367,7 +375,7 @@ export const T = {
   },
 
   people: {
-    eyebrow: { pt: 'Quem está à frente', en: 'Who leads the work', es: 'Quién está al frente' },
+    eyebrow: { pt: 'Contato direto com quem você vai trabalhar', en: 'Direct contact with the people you will work with', es: 'Contacto directo con quienes trabajarán con usted' },
     title: { pt: 'Competências complementares', en: 'Complementary expertise', es: 'Competencias complementarias' },
     lead: {
       pt: 'Tecnologia, dados e SEO de um lado; mídia paga e performance do outro. Os dois participam das decisões de cada conta.',
@@ -378,11 +386,11 @@ export const T = {
     photoAlt: { pt: 'Eric Gomes e Marcelo Caricati no evento do Google "Black Friday no Modo IA"', en: 'Eric Gomes and Marcelo Caricati at Google’s "Black Friday no Modo IA" event', es: 'Eric Gomes y Marcelo Caricati en el evento de Google "Black Friday no Modo IA"' },
     photoCaption: { pt: 'Eric e Marcelo no evento do Google “Black Friday no Modo IA”.', en: 'Eric and Marcelo at Google’s “Black Friday no Modo IA” event.', es: 'Eric y Marcelo en el evento de Google “Black Friday no Modo IA”.' },
     eric: {
-      role: { pt: 'Sócio · SEO, Tecnologia e Dados', en: 'Partner · SEO, Technology & Data', es: 'Socio · SEO, Tecnología y Datos' },
+      role: { pt: 'Sócio · SEO, GEO, Tecnologia e Dados', en: 'Partner · SEO, GEO, Technology & Data', es: 'Socio · SEO, GEO, Tecnología y Datos' },
       bio: {
-        pt: 'Atua em SEO técnico, Google Tag Manager, GA4, atribuição, integrações via API, automações e relatórios no Looker Studio. Conduz o desenvolvimento das ferramentas do Lab.',
-        en: 'Works on technical SEO, Google Tag Manager, GA4, attribution, API integrations, automation and Looker Studio reporting. Leads development of the Lab tools.',
-        es: 'Trabaja en SEO técnico, Google Tag Manager, GA4, atribución, integraciones vía API, automatizaciones e informes en Looker Studio. Dirige el desarrollo de las herramientas del Lab.',
+        pt: 'Atua em SEO técnico, GEO, Google Tag Manager, GA4, atribuição, integrações via API, automações e relatórios no Looker Studio. Conduz o desenvolvimento das ferramentas do Lab.',
+        en: 'Works on technical SEO, GEO, Google Tag Manager, GA4, attribution, API integrations, automation and Looker Studio reporting. Leads development of the Lab tools.',
+        es: 'Trabaja en SEO técnico, GEO, Google Tag Manager, GA4, atribución, integraciones vía API, automatizaciones e informes en Looker Studio. Dirige el desarrollo de las herramientas del Lab.',
       },
       more: {
         pt: ['Formado em Ciência da Computação pela PUC-SP.', 'Em 1995, seu primeiro ano de faculdade, já desenvolvia sites para a pós-graduação da PUC, no início da internet comercial no Brasil.'],
@@ -473,23 +481,35 @@ export const T = {
     eyebrow: { pt: 'Contato', en: 'Contact', es: 'Contacto' },
     title: { pt: 'Converse direto com os sócios', en: 'Talk directly to the partners', es: 'Hable directamente con los socios' },
     lead: {
-      pt: 'Escolha o canal: mensagem pelo WhatsApp ou uma conversa de 30 minutos na agenda de cada sócio.',
-      en: 'Pick a channel: a WhatsApp message or a 30-minute call booked in each partner’s calendar.',
-      es: 'Elija el canal: un mensaje por WhatsApp o una conversación de 30 minutos en la agenda de cada socio.',
+      pt: 'Fale com os sócios pelo WhatsApp (botão no canto da tela) ou agende 30 minutos na agenda de cada um.',
+      en: 'Reach the partners on WhatsApp (button in the corner of the screen) or book 30 minutes in each partner’s calendar.',
+      es: 'Hable con los socios por WhatsApp (botón en la esquina de la pantalla) o agende 30 minutos en la agenda de cada uno.',
     },
+    scheduleCta: { pt: 'Ver agendas dos sócios', en: 'See the partners’ calendars', es: 'Ver agendas de los socios' },
     langNote: {
       pt: '',
       en: 'Note: our commercial service language is Portuguese.',
       es: 'Nota: nuestro idioma de atención comercial es el portugués.',
     },
     faqTitle: { pt: 'Perguntas frequentes', en: 'Frequently asked questions', es: 'Preguntas frecuentes' },
+    // Respostas só com o que o briefing e o site sustentam: sem preços, prazos, condições ou garantias.
     faq: [
       { q: { pt: 'Com que tipo de empresa vocês trabalham?', en: 'What kind of companies do you work with?', es: '¿Con qué tipo de empresas trabajan?' },
-        a: { pt: 'Pequenas, médias e grandes empresas, em geração de leads e em e-commerce.', en: 'Small, mid-sized and large companies, in lead generation and e-commerce.', es: 'Pequeñas, medianas y grandes empresas, en generación de leads y en e-commerce.' } },
-      { q: { pt: 'Quem acompanha o meu projeto?', en: 'Who follows my project?', es: '¿Quién acompaña mi proyecto?' },
-        a: { pt: 'Os sócios Eric Gomes e Marcelo Caricati participam diretamente da estratégia e do acompanhamento.', en: 'Partners Eric Gomes and Marcelo Caricati are directly involved in the strategy and follow-up.', es: 'Los socios Eric Gomes y Marcelo Caricati participan directamente en la estrategia y el seguimiento.' } },
-      { q: { pt: 'Como começa uma conversa?', en: 'How does a first conversation start?', es: '¿Cómo empieza una conversación?' },
-        a: { pt: 'Mande uma mensagem pelo WhatsApp ou agende 30 minutos com um dos sócios. Na conversa, entendemos o momento do negócio e o que faz sentido avaliar.', en: 'Send a WhatsApp message or book 30 minutes with one of the partners. In that call we understand where the business stands and what is worth evaluating.', es: 'Envíe un mensaje por WhatsApp o agende 30 minutos con uno de los socios. En la conversación entendemos el momento del negocio y qué conviene evaluar.' } },
+        a: { pt: 'Pequenas, médias e grandes empresas, em geração de leads e em e-commerce. O que define o trabalho é o objetivo do negócio, não o porte.', en: 'Small, mid-sized and large companies, in lead generation and e-commerce. The work is shaped by the business goal, not by company size.', es: 'Pequeñas, medianas y grandes empresas, en generación de leads y en e-commerce. Lo que define el trabajo es el objetivo del negocio, no el tamaño.' } },
+      { q: { pt: 'Quem acompanha o meu projeto no dia a dia?', en: 'Who follows my project day to day?', es: '¿Quién acompaña mi proyecto en el día a día?' },
+        a: { pt: 'Os sócios. Eric Gomes conduz SEO, GEO, tecnologia e dados; Marcelo Caricati conduz mídias pagas e performance. Você conversa com quem conhece a conta.', en: 'The partners. Eric Gomes leads SEO, GEO, technology and data; Marcelo Caricati leads paid media and performance. You talk to the people who know the account.', es: 'Los socios. Eric Gomes dirige SEO, GEO, tecnología y datos; Marcelo Caricati dirige medios pagados y rendimiento. Usted habla con quien conoce la cuenta.' } },
+      { q: { pt: 'Preciso contratar as três frentes?', en: 'Do I need all three practices?', es: '¿Necesito contratar los tres frentes?' },
+        a: { pt: 'Não necessariamente. Na primeira conversa avaliamos o momento do negócio e quais frentes fazem sentido. Elas rendem mais juntas, porque os dados orientam a busca orgânica e a mídia.', en: 'Not necessarily. In the first conversation we look at where the business stands and which practices make sense. They work best together, because data guides organic search and media.', es: 'No necesariamente. En la primera conversación evaluamos el momento del negocio y qué frentes tienen sentido. Rinden más juntos, porque los datos orientan la búsqueda orgánica y los medios.' } },
+      { q: { pt: 'O que é GEO e qual a diferença para o SEO?', en: 'What is GEO and how does it differ from SEO?', es: '¿Qué es GEO y en qué se diferencia del SEO?' },
+        a: { pt: 'GEO é a presença da marca nas respostas geradas por IA, como as da Pesquisa Google e de assistentes como o ChatGPT. No Google, a base continua sendo SEO bem feito: conteúdo útil, estrutura técnica e autoridade.', en: 'GEO is a brand’s presence in AI-generated answers, such as those in Google Search and assistants like ChatGPT. On Google, the foundation is still solid SEO: useful content, technical structure and authority.', es: 'GEO es la presencia de la marca en las respuestas generadas por IA, como las de la Búsqueda de Google y asistentes como ChatGPT. En Google, la base sigue siendo un buen SEO: contenido útil, estructura técnica y autoridad.' } },
+      { q: { pt: 'Vocês garantem primeira posição no Google ou citações em IAs?', en: 'Do you guarantee top Google rankings or AI citations?', es: '¿Garantizan la primera posición en Google o citas en IA?' },
+        a: { pt: 'Não. Ninguém controla os algoritmos do Google ou das IAs. O que entregamos é diagnóstico, execução e acompanhamento ligados aos objetivos do negócio.', en: 'No. Nobody controls Google’s or the AI platforms’ algorithms. What we deliver is diagnosis, execution and follow-up tied to business goals.', es: 'No. Nadie controla los algoritmos de Google ni de las IA. Lo que entregamos es diagnóstico, ejecución y seguimiento vinculados a los objetivos del negocio.' } },
+      { q: { pt: 'Como vocês medem resultado além do último clique?', en: 'How do you measure results beyond the last click?', es: '¿Cómo miden los resultados más allá del último clic?' },
+        a: { pt: 'Com tracking bem configurado, integração com o CRM e importação de conversões offline, analisamos a jornada e comparamos modelos de atribuição para ver o que cada canal contribui.', en: 'With well-configured tracking, CRM integration and offline conversion import, we analyse the journey and compare attribution models to see what each channel contributes.', es: 'Con un tracking bien configurado, integración con el CRM e importación de conversiones offline, analizamos el recorrido y comparamos modelos de atribución para ver lo que aporta cada canal.' } },
+      { q: { pt: 'Preciso já ter GA4 e Google Tag Manager configurados?', en: 'Do I need GA4 and Google Tag Manager already set up?', es: '¿Necesito tener GA4 y Google Tag Manager configurados?' },
+        a: { pt: 'Não. Implementar ou revisar GA4, GTM e o tracking de conversões faz parte da frente de Dados e Mensuração.', en: 'No. Implementing or reviewing GA4, GTM and conversion tracking is part of the Data & Measurement practice.', es: 'No. Implementar o revisar GA4, GTM y el tracking de conversiones forma parte del frente de Datos y Medición.' } },
+      { q: { pt: 'Como a Linka usa IA no trabalho?', en: 'How does Linka use AI in its work?', es: '¿Cómo usa Linka la IA en su trabajo?' },
+        a: { pt: 'Em tarefas concretas: análise de conteúdo para SEO, relatórios customizados e consulta a dados do GA4, sempre com direção e revisão dos sócios. As ferramentas estão no Linka Lab.', en: 'In concrete tasks: content analysis for SEO, custom reports and GA4 data queries, always directed and reviewed by the partners. The tools are in the Linka Lab.', es: 'En tareas concretas: análisis de contenido para SEO, informes personalizados y consulta de datos de GA4, siempre con la dirección y revisión de los socios. Las herramientas están en el Linka Lab.' } },
     ],
   },
 };
@@ -560,6 +580,9 @@ export const ARTICLES = [
   { url: '/blog/ia-na-busca-crescimento-google-nao-garante-mais-visitas', date: '2026-08-03',
     title: 'IA na Busca: o sucesso do Google não garante mais visitas',
     text: 'Por que o crescimento do Google com IA não significa mais tráfego para o seu site.' },
+  { url: '/blog/seo-para-crescer-no-google-2026', date: '2026-06-20',
+    title: 'Como usar SEO para crescer no Google em 2026',
+    text: 'Estratégias de SEO para 2026 e como aplicá-las para atrair mais clientes pela busca orgânica.' },
 ];
 
 // Cases: nenhum case com dados aprovados ainda. Enquanto a lista estiver vazia,
