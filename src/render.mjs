@@ -1,4 +1,19 @@
 import { SITE, LANGS, LANG_META, PEOPLE, T, LAB, ARTICLES, CASES } from './content.mjs';
+import { readFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+
+// Versão de cada arquivo (hash do conteúdo) no endereço: ?v=xxxx. Assim o CDN (Cloudflare)
+// nunca entrega um arquivo antigo do mesmo nome depois de uma publicação.
+const ROOT_URL = new URL('../', import.meta.url);
+const verCache = {};
+const ver = (p) => {
+  if (!(p in verCache)) {
+    const src = p.startsWith('/assets/') ? p.slice(1) : 'static' + p;
+    try { verCache[p] = createHash('sha1').update(readFileSync(new URL(src, ROOT_URL))).digest('hex').slice(0, 10); }
+    catch { verCache[p] = ''; }
+  }
+  return verCache[p] ? `${p}?v=${verCache[p]}` : p;
+};
 
 const esc = (s) => String(s ?? '')
   .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -51,7 +66,7 @@ ${review ? `<div class="rv-banner" role="note">Versão de revisão: inclui notas
 <header class="site-header" id="topo">
   <div class="wrap header-inner">
     <a class="logo" href="#inicio" aria-label="Linka — ${esc(t(T.ui.backToTop))}">
-      <img class="logo-mark" src="${BP}/assets/img/logo-linka.svg" alt="" width="44" height="44">
+      <img class="logo-mark" src="${BP}${ver('/assets/img/logo-linka.svg')}" alt="" width="44" height="44">
     </a>
     <nav class="main-nav" id="main-nav" aria-label="${esc(t(T.ui.menu))}">
       <ul>
@@ -94,7 +109,7 @@ ${review ? `<div class="rv-banner" role="note">Versão de revisão: inclui notas
       ${touch.slice(0, -1).map((label, i) => `<div class="beam-node" data-beam-from>${ico(i)}<span>${esc(label)}</span></div>`).join('')}
     </div>
     <div class="beam-col beam-mid">
-      <div class="beam-hub" data-beam-hub><img src="${BP}/assets/img/logo-linka.svg" alt="" width="44" height="44"></div>
+      <div class="beam-hub" data-beam-hub><img src="${BP}${ver('/assets/img/logo-linka.svg')}" alt="" width="44" height="44"></div>
       <p class="beam-hub-label">${esc(t(H.hub))}</p>
     </div>
     <div class="beam-col beam-out">
@@ -427,7 +442,7 @@ ${review ? `<div class="rv-banner" role="note">Versão de revisão: inclui notas
     </header>
     <ul class="articles car-track" id="articles-track" data-car tabindex="0" role="region" aria-label="${esc(t(T.ui.carousel))}">
       ${ARTICLES.map((a) => `<li class="article glow-card">
-        ${a.image ? `<img class="article-thumb" src="${BP}${a.image}" alt="" width="800" height="500" loading="lazy">` : `<div class="article-thumb article-thumb-fallback" aria-hidden="true"><img src="${BP}/assets/img/logo-linka.svg" alt="" width="72" height="72"></div>`}
+        ${a.image ? `<img class="article-thumb" src="${BP}${a.image}" alt="" width="800" height="500" loading="lazy">` : `<div class="article-thumb article-thumb-fallback" aria-hidden="true"><img src="${BP}${ver('/assets/img/logo-linka.svg')}" alt="" width="72" height="72"></div>`}
         <div class="article-body">
         <p class="article-meta"><time datetime="${a.date}">${esc(fmtDate(a.date))}</time>${lang !== 'pt' ? ` · <span lang="pt-BR">${esc(t(T.ui.ptOnly))}</span>` : ''}</p>
         <h3><a href="${legacy(a.url)}" lang="pt-BR">${esc(a.title)}</a></h3>
@@ -517,7 +532,7 @@ ${review ? `<div class="rv-banner" role="note">Versão de revisão: inclui notas
   const footer = `
 <footer class="site-footer">
   <div class="wrap footer-inner">
-    <p class="footer-logo"><img class="logo-mark" src="${BP}/assets/img/logo-linka.svg" alt="Linka" width="36" height="36"></p>
+    <p class="footer-logo"><img class="logo-mark" src="${BP}${ver('/assets/img/logo-linka.svg')}" alt="Linka" width="36" height="36"></p>
     <p>© ${Math.max(new Date().getFullYear(), 2027)} Linka · Eric Gomes &amp; Marcelo Caricati</p>
     ${aiMenu}
     <ul class="footer-links">
@@ -569,15 +584,15 @@ ${review ? `<div class="rv-banner" role="note">Versão de revisão: inclui notas
   <meta property="og:image" content="${SITE.origin}/og-image.jpg">
   <meta property="og:locale" content="${L.og}">
   <meta name="theme-color" content="#A700FE">
-  <link rel="icon" href="${BP}/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="${BP}${ver('/favicon.svg')}" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400..700&family=Manrope:wght@500..800&display=swap">
-  <link rel="stylesheet" href="${BP}/assets/css/site.css">
+  <link rel="stylesheet" href="${BP}${ver('/assets/css/site.css')}">
   <script>try{var s=localStorage.getItem('linka-theme');var d=s?s==='dark':matchMedia('(prefers-color-scheme: dark)').matches;document.documentElement.dataset.theme=d?'dark':'light'}catch(e){}</script>
   <script type="application/ld+json">${JSON.stringify(ld)}</script>
   ${review || preview ? '' : `<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','${SITE.gtm}');</script>`}
-  <script src="${BP}/assets/js/site.js" defer></script>
+  <script src="${BP}${ver('/assets/js/site.js')}" defer></script>
 </head>
 <body${review ? ' class="is-review"' : ''}>`;
 
