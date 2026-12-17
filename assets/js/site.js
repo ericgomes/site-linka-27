@@ -124,7 +124,17 @@
     if (open) waMenu.querySelector('a')?.focus();
   };
   waBtn?.addEventListener('click', () => setWa(waMenu.hidden));
-  document.addEventListener('click', (e) => { if (waWrap && !waWrap.contains(e.target)) setWa(false); });
+  document.addEventListener('click', (e) => { if (waWrap && !waWrap.contains(e.target) && !e.target.closest('[data-open-wa]')) setWa(false); });
+  // Botão "Conversar" do menu abre a mesma escolha "Falar com" do WhatsApp (sem JS, leva ao Contato).
+  $$('[data-open-wa]').forEach((a) => a.addEventListener('click', (e) => {
+    if (!waMenu) return;
+    e.preventDefault();
+    setMenu(false);
+    const open = waMenu.hidden;
+    setWa(open);
+    a.setAttribute('aria-expanded', String(open));
+  }));
+  waMenu && new MutationObserver(() => $$('[data-open-wa]').forEach((a) => a.setAttribute('aria-expanded', String(!waMenu.hidden)))).observe(waMenu, { attributes: true, attributeFilter: ['hidden'] });
   // O botão flutuante fica visível também no Contato: é o canal de WhatsApp da seção.
 
   /* ---------- Ampliar selos e certificados ---------- */

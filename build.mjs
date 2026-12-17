@@ -33,7 +33,7 @@ for (const lang of LANGS) {
 }
 
 // URLs institucionais antigas abrem a home na seção correspondente.
-const redirects = { sobre: '/#socios', contato: '/#contato', lab: '/#lab' };
+const redirects = { sobre: '/#socios', contato: '/#socios', lab: '/#lab' };
 for (const [from, to] of Object.entries(redirects)) write(join(from, 'index.html'), redirect(basePath + to));
 
 cpSync(join(ROOT, 'assets'), join(OUT, 'assets'), { recursive: true });

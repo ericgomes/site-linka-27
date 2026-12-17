@@ -72,7 +72,7 @@ ${review ? `<div class="rv-banner" role="note">Versão de revisão: inclui notas
       <ul>
         ${navItems.map((n) => `<li><a href="#${n.id}" data-nav="${n.id}">${esc(t(n.label)).replace(/\n/g, ' <br class="nav-br">')}</a></li>`).join('')}
       </ul>
-      <a class="btn btn-sm btn-primary nav-cta" href="#contato" data-nav="contato">${esc(t(T.navCta))}</a>
+      <a class="btn btn-sm btn-primary nav-cta" href="#socios" data-open-wa aria-controls="wa-menu" aria-haspopup="true">${esc(t(T.navCta))}</a>
     </nav>
     <div class="header-tools">
       <div class="lang-switch" role="group" aria-label="${esc(t(T.ui.language))}">${ICON.globe}${langSwitch}</div>
@@ -129,7 +129,7 @@ ${review ? `<div class="rv-banner" role="note">Versão de revisão: inclui notas
       <p class="lead">${esc(t(H.lead))}</p>
       <p class="hero-support">${['eric', 'marcelo'].reduce((txt, k) => txt.replace(esc(PEOPLE[k].name), `<a href="#${k}">${esc(PEOPLE[k].name)}</a>`), esc(t(H.support)))}</p>
       <div class="cta-row">
-        <a class="btn btn-primary" href="#contato">${esc(t(H.ctaPrimary))} ${ICON.arrow}</a>
+        <a class="btn btn-primary" href="#socios" data-open-wa aria-controls="wa-menu" aria-haspopup="true">${esc(t(H.ctaPrimary))} ${ICON.arrow}</a>
         <a class="btn btn-ghost" href="${hasCases || review ? '#cases' : '#servicos'}">${esc(t(hasCases || review ? H.ctaSecondary : H.ctaSecondaryNoCases))}</a>
       </div>
       ${review && !hasCases ? note('Na versão pública, sem cases aprovados, o CTA secundário aponta para "O que fazemos". Quando houver cases, passa a "Conhecer resultados".') : ''}
@@ -298,7 +298,7 @@ ${review ? `<div class="rv-banner" role="note">Versão de revisão: inclui notas
         <h4>${esc(t(x.name))}</h4>
         <p>${esc(t(x.text))}</p>
         ${cta ? extLink(x.url, `${esc(cta)} ${ICON.ext}`, 'tool-cta')
-          : `<a class="tool-cta" href="#contato" data-tool="${x.id}">${esc(t(LB.ctaRequest))} ${ICON.arrow}</a>`}
+          : `<a class="tool-cta" href="#socios" data-open-wa aria-controls="wa-menu" aria-haspopup="true" data-tool="${x.id}">${esc(t(LB.ctaRequest))} ${ICON.arrow}</a>`}
         ${review && x.reviewUrl ? `<p class="rv-note">URL existente: <a href="${esc(x.reviewUrl)}" target="_blank" rel="noopener">${esc(x.reviewUrl)}</a></p>` : ''}
         ${note(x.note)}
       </li>`;
@@ -472,17 +472,14 @@ ${review ? `<div class="rv-banner" role="note">Versão de revisão: inclui notas
     </article>`;
   };
   const contact = `
-<section class="section section-contact on-dark" id="contato" aria-labelledby="contato-title">
-  <div class="wrap contact-grid">
-    <div>
-      <p class="eyebrow">${esc(t(CT.eyebrow))}</p>
-      <h2 id="contato-title">${esc(t(CT.title))}</h2>
-      <p class="lead">${esc(t(CT.lead))}</p>
+<section class="section section-contact section-faq on-dark" id="faq" aria-labelledby="faq-title">
+  <div class="wrap">
+    <header class="section-head">
+      <p class="eyebrow">FAQ</p>
+      <h2 id="faq-title">${esc(t(CT.faqTitle))}</h2>
       ${t(CT.langNote) ? `<p class="fine">${esc(t(CT.langNote))}</p>` : ''}
-      <p class="contact-cta"><a class="btn btn-ghost" href="#socios">${ICON.cal} ${esc(t(CT.scheduleCta))}</a></p>
-    </div>
+    </header>
     <div class="faq">
-      <h3>${esc(t(CT.faqTitle))}</h3>
       <dl class="faq-list">${CT.faq.map((f, i) => `<div class="faq-item" id="faq-${i + 1}"><dt>${esc(t(f.q))}</dt><dd>${esc(t(f.a))}</dd></div>`).join('')}</dl>
     </div>
   </div>
